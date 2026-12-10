@@ -62,7 +62,7 @@ export default function ProductPageClient({ product }) {
 
               <div className="flex flex-wrap gap-4 items-center">
                 <Link
-                  href="/contact"
+                  href={`/contact?product=${product.slug}#consultation`}
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-white text-[14px] font-[600] transition-all shadow-md"
                   style={{ background: "#00A88F" }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = "#008f79")}
@@ -212,7 +212,7 @@ export default function ProductPageClient({ product }) {
             Get a tailored live product demonstration with custom configuration for your business requirements.
           </p>
           <Link
-            href="/contact"
+            href={`/contact?product=${product.slug}#consultation`}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-white text-[14px] font-[600] transition-all shadow-lg"
             style={{ background: "#00A88F" }}
             onMouseEnter={(e) => (e.currentTarget.style.background = "#008f79")}

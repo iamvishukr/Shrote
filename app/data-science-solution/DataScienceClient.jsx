@@ -2,10 +2,7 @@
 import Header from "../Header";
 import React from "react";
 import DataScienceSolutionHero from "./DataScienceSolutionHero";
-import ServiceCard from "../application-development/ServiceCard";
-import DigitalMarketingFeatures from "../application-development/DigitalMarketingFeatures";
-import ProcessSection from "../application-development/ProcessSection";
-import FAQSection from "../application-development/FaqSection";
+import ServiceDetails from "../components/ServiceDetails";
 import Collaboration from "../components/Collaboration";
 import Footer from "../components/Footer";
 import AnimatedBackground from "../components/AnimatedBackground";
@@ -17,10 +14,7 @@ function DataSciencePage() {
       <div className="relative z-10">
         <Header />
         <DataScienceSolutionHero />
-        <ServiceCard />
-        <DigitalMarketingFeatures />
-        <ProcessSection />
-        <FAQSection />
+        <ServiceDetails service="data" />
         <Collaboration />
         <Footer />
       </div>

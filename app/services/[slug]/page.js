@@ -9,14 +9,14 @@ export async function generateMetadata({ params }) {
   const service = services.find((s) => s.slug === params.slug);
   if (!service) return { title: "Service Not Found" };
   return {
-    title: `${service.name} Services — ${service.tagline} | Shrote Technology`,
+    title: `${service.name} Services — ${service.tagline} | Shrote Technologies`,
     description: service.description + " " + service.keywords,
     keywords: service.keywords,
     openGraph: {
-      title: `${service.name} Services — ${service.tagline} | Shrote Technology`,
+      title: `${service.name} Services — ${service.tagline} | Shrote Technologies`,
       description: service.description,
       url: `https://www.shrote.com/services/${service.slug}`,
-      siteName: "Shrote Technology",
+      siteName: "Shrote Technologies",
       type: "website",
     },
   };

@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import Logo from "./Logo";
-import { addDoc, collection } from "firebase/firestore";
-import { db } from "@/lib/firebase";
 import {
-  Linkedin, Twitter, Instagram, Youtube, Facebook,
+  Linkedin, Twitter, Instagram, Facebook,
   Phone, Mail, MapPin, ArrowRight, Send, CheckCircle2, Loader2
 } from "lucide-react";
 
@@ -14,12 +12,12 @@ const footerLinks = [
   {
     title: "Industries",
     links: [
-      { label: "Healthcare & Pharma", href: "/services" },
+      { label: "Healthcare & Pharma", href: "/industries" },
       { label: "E-Commerce & Retail", href: "/ecommerce-solution" },
-      { label: "Education & EdTech", href: "/services" },
-      { label: "BFSI & Fintech", href: "/services" },
-      { label: "Manufacturing", href: "/services" },
-      { label: "Real Estate", href: "/services" },
+      { label: "Education & EdTech", href: "/industries" },
+      { label: "BFSI & Fintech", href: "/industries" },
+      { label: "Manufacturing", href: "/industries" },
+      { label: "Real Estate", href: "/industries" },
     ],
   },
   {
@@ -37,13 +35,13 @@ const footerLinks = [
   {
     title: "Products",
     links: [
-      { label: "HRMS Software", href: "/products" },
-      { label: "ERP Suite", href: "/products" },
-      { label: "AI Chatbot", href: "/products" },
-      { label: "Payroll Management", href: "/products" },
-      { label: "Inventory System", href: "/products" },
-      { label: "School Management", href: "/products" },
-      { label: "Restaurant POS", href: "/products" },
+      { label: "HRMS Software", href: "/products/hrms-suite" },
+      { label: "ERP Suite", href: "/products/erp-suite" },
+      { label: "AI Chatbot", href: "/products/ai-chatbot" },
+      { label: "Payroll Management", href: "/products/payroll-software" },
+      { label: "Inventory System", href: "/products/inventory-management" },
+      { label: "School Management", href: "/products/school-management" },
+      { label: "Restaurant POS", href: "/products/restaurant-management" },
     ],
   },
   {
@@ -72,7 +70,6 @@ const socialLinks = [
   { icon: Twitter, href: "https://x.com/Shrote_services", label: "Twitter" },
   { icon: Facebook, href: "https://www.facebook.com/people/Shrote/61569121190721/", label: "Facebook" },
   { icon: Instagram, href: "https://www.instagram.com/shrotetechnology/", label: "Instagram" },
-  { icon: Youtube, href: "#", label: "YouTube" },
 ];
 
 const contactInfo = [
@@ -93,6 +90,10 @@ export default function Footer() {
     setLoading(true);
 
     try {
+      const [{ addDoc, collection }, { db }] = await Promise.all([
+        import("firebase/firestore"),
+        import("@/lib/firebase"),
+      ]);
       // 1. Save to Firebase Firestore
       await addDoc(collection(db, "newsletterSubscribers"), {
         email: email.trim(),
@@ -111,7 +112,7 @@ export default function Footer() {
           body: JSON.stringify({
             access_key: "41cea524-32f1-47ce-8c82-995b98110cbc",
             email: email.trim(),
-            subject: "New Newsletter Subscriber - Shrote Technology",
+            subject: "New Newsletter Subscriber - Shrote Technologies",
             from_name: "Shrote Website - Footer Newsletter",
           }),
         });
@@ -148,7 +149,7 @@ export default function Footer() {
               Ready to Transform Your Business?
             </h2>
             <p className="text-green-100 text-sm md:text-base opacity-90">
-              Let's build something exceptional together. 200+ enterprises trust Shrote Technology.
+              Tell us what your team needs to build or improve.
             </p>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
@@ -276,6 +277,7 @@ export default function Footer() {
               <form onSubmit={handleSubscribe} className="space-y-2.5">
                 <input
                   type="email"
+                  aria-label="Newsletter email"
                   required
                   value={email}
                   onChange={e => setEmail(e.target.value)}

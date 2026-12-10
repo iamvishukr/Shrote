@@ -9,7 +9,7 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      question: "What enterprise services does Shrote Technology deliver?",
+      question: "What enterprise services does Shrote Technologies deliver?",
       answer:
         "We engineer end-to-end custom web applications, native iOS & Android mobile apps, cloud microservices, AI chatbots & agents, ERP & HRMS suites, e-commerce storefronts, and full-funnel digital marketing strategies.",
     },

@@ -1,11 +1,8 @@
-"use client";
-
 import Header from "./Header";
 import Hero from "./components/Hero";
 import ServicesSection from "./components/ServicesSection";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import AnimatedBackground from "./components/AnimatedBackground";
 
 /* Stats section inline (Tudip style — "Trusted by Leading Enterprises") */
 function TrustedSection() {
@@ -22,7 +19,7 @@ function TrustedSection() {
     <section className="py-10 px-4 relative z-10" style={{ background: "rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", borderBottom: "1px solid #e8f0f7" }}>
       <div className="max-w-7xl mx-auto">
         <p className="text-center text-[12px] font-[700] uppercase tracking-[2px] mb-6" style={{ color: "#00A88F" }}>
-          Trusted By 200+ High-Growth Enterprises & Global Brands
+          Selected portfolio projects
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center justify-center">
           {clients.map((c) => (
@@ -50,7 +47,6 @@ function TrustedSection() {
 export default function PageClient() {
   return (
     <div className="min-h-screen relative" style={{ background: "#f5f9fd" }}>
-      <AnimatedBackground variant="neural" />
       <div className="relative z-10">
         <Header />
         <main>

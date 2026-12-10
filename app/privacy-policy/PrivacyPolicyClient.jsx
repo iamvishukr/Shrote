@@ -14,7 +14,7 @@ export default function PrivacyPolicyClient() {
       <PageBanner
         title="Privacy"
         highlight="Policy"
-        subtitle="Your privacy is paramount to Shrote Technology. Learn how we protect, secure, and manage your data."
+        subtitle="Your privacy is paramount to Shrote Technologies. Learn how we protect, secure, and manage your data."
         breadcrumb={[{ label: "Privacy Policy" }]}
       />
 

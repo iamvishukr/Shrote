@@ -6,7 +6,7 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "What enterprise engineering services does Shrote Technology deliver?",
+    question: "What enterprise engineering services does Shrote Technologies deliver?",
     answer:
       "We build custom enterprise software, cloud-native web architectures, cross-platform mobile apps (iOS & Android), AI chatbots & autonomous agents, ERP/HRMS systems, and full-funnel digital growth solutions.",
   },

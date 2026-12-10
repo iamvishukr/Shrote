@@ -49,7 +49,7 @@ export default function Current() {
     "Work closely with developers and other co-workers to design the user experience to fulfill project requirements and day-to-day tasks.",
   ];
   const responsibilities3 = [
-    "Preferably female candidates who have excellent communication skills and can generate a database of Prospective Business Leads, fix up appointments and work as backend support for the Marketing Team",
+    "Build prospect lists, qualify leads, schedule appointments and support the marketing team.",
     "Great communication skills in English and Kannada.",
     "To act as an ambassador for the business, and promote the center and its products.",
     "Cold calling",
@@ -72,7 +72,7 @@ export default function Current() {
   ];
   const responsibilities5 = [
     "Involving Business Development activities for US/UK market.",
-    "Must have Elance / Guru / other Freelancing Websites experience.",
+    "Experience sourcing opportunities through freelance marketplaces or other outbound channels.",
     "Must have International IT sales experience.",
     "Manage entire sales process communication.",
     "Lead generation to deal closure.",

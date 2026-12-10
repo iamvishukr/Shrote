@@ -90,7 +90,7 @@ const industries = [
     tag: "Fleet Automation",
     desc: "On-demand taxi & cab booking systems, driver dispatch applications, fleet tracking GPS, and booking reservation engines.",
     points: ["Real-time GPS ride tracking", "Automated fare estimation", "Driver & rider native apps", "In-app SOS & security features"],
-    href: "/products/cab-booking-app",
+    href: "/products/auto-booking-app",
     gradient: "from-violet-600 to-pink-500",
   },
 ];

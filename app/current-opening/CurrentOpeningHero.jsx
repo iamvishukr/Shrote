@@ -7,7 +7,7 @@ const CurrentOpeningHero = () => {
     <PageBanner
       title="Current"
       highlight="Openings"
-      subtitle="Explore open engineering, design, marketing, and leadership positions at Shrote Technology."
+      subtitle="Explore open engineering, design, marketing, and leadership positions at Shrote Technologies."
       breadcrumb={[
         { label: "Careers", href: "/join-our-team" },
         { label: "Current Openings" },

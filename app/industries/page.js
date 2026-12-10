@@ -1,17 +1,18 @@
 import IndustriesClient from "./IndustriesClient";
 
 export const metadata = {
-  title: "Industry Solutions — Healthcare, Fintech, Retail, Education, Manufacturing | Shrote Technology",
+  title: "Industry Solutions — Healthcare, Fintech, Retail, Education, Manufacturing | Shrote Technologies",
   description:
-    "Explore Shrote Technology's industry-specific digital solutions designed for Healthcare, BFSI, E-Commerce, Education, Manufacturing, Real Estate, and more. Transform your sector with tailored software engineering.",
+    "Explore software solutions from Shrote Technologies for healthcare, financial services, e-commerce, education, manufacturing and real estate.",
+  alternates: { canonical: "https://www.shrote.com/industries" },
   keywords:
-    "Healthcare IT solutions, fintech software, e-commerce development, EdTech ERP, manufacturing software India, real estate management software, Shrote Technology industries",
+    "Healthcare IT solutions, fintech software, e-commerce development, EdTech ERP, manufacturing software India, real estate management software, Shrote Technologies industries",
   openGraph: {
-    title: "Industry-Specific Enterprise Solutions | Shrote Technology",
+    title: "Industry-Specific Enterprise Solutions | Shrote Technologies",
     description:
       "Digital transformation solutions tailored for Healthcare, Fintech, Retail, Education, Manufacturing & more.",
     url: "https://www.shrote.com/industries",
-    siteName: "Shrote Technology",
+    siteName: "Shrote Technologies",
     type: "website",
   },
 };

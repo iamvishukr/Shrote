@@ -10,7 +10,7 @@ const sitemapSections = [
   {
     category: "Main Pages",
     links: [
-      { label: "Home", href: "/", desc: "Homepage of Shrote Technology" },
+      { label: "Home", href: "/", desc: "Homepage of Shrote Technologies" },
       { label: "About Us", href: "/about", desc: "Our story, values & leadership team" },
       { label: "Services", href: "/services", desc: "Comprehensive engineering & consulting" },
       { label: "Portfolio", href: "/portfolio", desc: "Selected case studies & shipped products" },
@@ -36,13 +36,13 @@ const sitemapSections = [
     category: "Enterprise Products",
     links: [
       { label: "All Products Overview", href: "/products", desc: "Explore all 16+ SaaS cloud suites" },
-      { label: "HRMS Software", href: "/products/hrms-software", desc: "Human resource & attendance system" },
-      { label: "ERP Suite", href: "/products/erp-software", desc: "Enterprise resource planning suite" },
+      { label: "HRMS Software", href: "/products/hrms-suite", desc: "Human resource & attendance system" },
+      { label: "ERP Suite", href: "/products/erp-suite", desc: "Enterprise resource planning suite" },
       { label: "AI Chatbot Platform", href: "/products/ai-chatbot", desc: "Autonomous 24/7 customer support" },
       { label: "Payroll Management", href: "/products/payroll-software", desc: "Automated tax & salary disbursement" },
-      { label: "Inventory Management", href: "/products/inventory-system", desc: "Warehouse stock & SKU tracking" },
+      { label: "Inventory Management", href: "/products/inventory-management", desc: "Warehouse stock & SKU tracking" },
       { label: "School Management System", href: "/products/school-management", desc: "EdTech student & fee management" },
-      { label: "Restaurant POS", href: "/products/restaurant-pos", desc: "Billing, kitchen display & orders" },
+      { label: "Restaurant POS", href: "/products/restaurant-management", desc: "Billing, kitchen display & orders" },
     ],
   },
   {
@@ -66,7 +66,7 @@ export default function SitemapClient() {
       <PageBanner
         title="Website"
         highlight="Sitemap"
-        subtitle="Complete index of all services, software products, and company pages on Shrote Technology."
+        subtitle="Complete index of all services, software products, and company pages on Shrote Technologies."
         breadcrumb={[{ label: "Sitemap" }]}
       />
 

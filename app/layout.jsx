@@ -50,26 +50,18 @@ export default function RootLayout({ children }) {
         </noscript>
 
         
-        <ClientOnly>
-          <RouteCacheProvider>{children}</RouteCacheProvider>
+        <RouteCacheProvider>
+          {isAdminRoute ? <ClientOnly>{children}</ClientOnly> : children}
+        </RouteCacheProvider>
 
           
           <Script src="https://www.googletagmanager.com/gtag/js?id=AW-16479273715" strategy="afterInteractive" />
-          <Script id="gtag-init-1" strategy="afterInteractive">
+          <Script id="gtag-init" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
               gtag('config', 'AW-16479273715');
-            `}
-          </Script>
-
-          <Script src="https://www.googletagmanager.com/gtag/js?id=G-WR7GXKHJSS" strategy="afterInteractive" />
-          <Script id="gtag-init-2" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
               gtag('config', 'G-WR7GXKHJSS');
             `}
           </Script>
@@ -79,9 +71,9 @@ export default function RootLayout({ children }) {
             {JSON.stringify({
               "@context": "https://schema.org",
               "@type": "ProfessionalService",
-              name: "Shrote Technology",
+              name: "Shrote Technologies",
               description:
-                "Shrote Technology is a leading enterprise software company in Bangalore delivering HRMS, ERP, AI Chatbots, E-Commerce, Payroll, Accounting, Inventory, School Management, and 16+ software products.",
+                "Shrote Technologies is a leading enterprise software company in Bangalore delivering HRMS, ERP, AI Chatbots, E-Commerce, Payroll, Accounting, Inventory, School Management, and 16+ software products.",
               pricerange: "Discuss with us: +91-7667983607 | Mail us: info@shrote.com",
               address: {
                 "@type": "PostalAddress",
@@ -93,70 +85,6 @@ export default function RootLayout({ children }) {
               },
               url: "https://www.shrote.com/",
               telephone: "+917667983607",
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.2",
-                reviewCount: 129,
-                ratingCount: 129,
-                bestRating: "5",
-                worstRating: "1",
-              },
-              geo: { "@type": "GeoCoordinates", latitude: "12.91889", longitude: "77.59340" },
-              openingHoursSpecification: [
-                {
-                  "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                  opens: "10:00",
-                  closes: "20:00",
-                },
-              ],
-              sameAs: [
-                "https://www.facebook.com/people/Shrote/61569121190721/",
-                "https://www.instagram.com/shrotetechnology/",
-                "https://www.linkedin.com/company/shrote/",
-                "https://x.com/Shrote_services",
-            
-                "https://www.youtube.com/user/shrote/",
-              ],
-              logo: {
-                "@type": "ImageObject",
-                "@id": "https://www.shrote.com/#logo",
-                inLanguage: "en-US",
-                url: "https://www.shrote.com/images.png",
-                width: 512,
-                height: 512,
-                caption: "Shrote Technology",
-              },
-              image: { "@id": "https://www.shrote.com/#logo" },
-            })}
-          </Script>
-
-          <Script id="json-ld-2" type="application/ld+json" strategy="afterInteractive">
-            {JSON.stringify({
-              "@context": "https://schema.org/",
-              "@type": "LocalBusiness",
-              name: "Shrote Technology",
-              description:
-                "Shrote Technology is an enterprise software and AI engineering company in Bangalore delivering 16+ products including HRMS, ERP, AI Chatbots, Mobile Apps, E-Commerce platforms, and custom cloud architectures.",
-              pricerange: "Discuss with us: +91-7667983607 | Mail us: info@shrote.com",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "25th Main Rd, Putlanpalya, Jayanagara 9th Block, Jayanagar",
-                addressLocality: "Bangalore",
-                postalCode: "560041",
-                addressRegion: "Karnataka",
-                addressCountry: "IN",
-              },
-              url: "https://www.shrote.com/",
-              telephone: "+917667983607",
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                reviewCount: 210,
-                ratingCount: 210,
-                bestRating: "5",
-                worstRating: "1",
-              },
               geo: { "@type": "GeoCoordinates", latitude: "12.91889", longitude: "77.59340" },
               openingHoursSpecification: [
                 {
@@ -179,7 +107,53 @@ export default function RootLayout({ children }) {
                 url: "https://www.shrote.com/images.png",
                 width: 512,
                 height: 512,
-                caption: "Shrote Technology",
+                caption: "Shrote Technologies",
+              },
+              image: { "@id": "https://www.shrote.com/#logo" },
+            })}
+          </Script>
+
+          <Script id="json-ld-2" type="application/ld+json" strategy="afterInteractive">
+            {JSON.stringify({
+              "@context": "https://schema.org/",
+              "@type": "LocalBusiness",
+              name: "Shrote Technologies",
+              description:
+                "Shrote Technologies is an enterprise software and AI engineering company in Bangalore delivering 16+ products including HRMS, ERP, AI Chatbots, Mobile Apps, E-Commerce platforms, and custom cloud architectures.",
+              pricerange: "Discuss with us: +91-7667983607 | Mail us: info@shrote.com",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "25th Main Rd, Putlanpalya, Jayanagara 9th Block, Jayanagar",
+                addressLocality: "Bangalore",
+                postalCode: "560041",
+                addressRegion: "Karnataka",
+                addressCountry: "IN",
+              },
+              url: "https://www.shrote.com/",
+              telephone: "+917667983607",
+              geo: { "@type": "GeoCoordinates", latitude: "12.91889", longitude: "77.59340" },
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                  opens: "09:00",
+                  closes: "19:00",
+                },
+              ],
+              sameAs: [
+                "https://www.facebook.com/people/Shrote/61569121190721/",
+                "https://www.instagram.com/shrotetechnology/",
+                "https://www.linkedin.com/company/shrote/",
+                "https://x.com/Shrote_services",
+              ],
+              logo: {
+                "@type": "ImageObject",
+                "@id": "https://www.shrote.com/#logo",
+                inLanguage: "en-US",
+                url: "https://www.shrote.com/images.png",
+                width: 512,
+                height: 512,
+                caption: "Shrote Technologies",
               },
               image: { "@id": "https://www.shrote.com/#logo" },
             })}
@@ -189,23 +163,19 @@ export default function RootLayout({ children }) {
             {JSON.stringify({
               "@context": "https://schema.org/",
               "@type": "WebSite",
-              name: "Shrote Technology",
+              name: "Shrote Technologies",
               url: "https://www.shrote.com/",
-              potentialAction: {
-                "@type": "SearchAction",
-                target: "shrote.com?s={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
             })}
           </Script>
 
          
-          <Script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-            strategy="afterInteractive"
-          />
+          {isAdminRoute && (
+            <Script
+              src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+              strategy="afterInteractive"
+            />
+          )}
           {!isAdminRoute && <WhatsAppButton />}
-        </ClientOnly>
       </body>
     </html>
   );

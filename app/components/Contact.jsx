@@ -4,8 +4,7 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { Mail, Phone, MapPin, Send } from "lucide-react"
-import { db } from "@/lib/firebase"
-import { addDoc, collection } from "firebase/firestore"
+import Link from "next/link"
 
 export default function Contact() {
   const ref = useRef(null)
@@ -32,6 +31,10 @@ export default function Contact() {
     setResult("Sending...")
 
     try {
+      const [{ addDoc, collection }, { db }] = await Promise.all([
+        import("firebase/firestore"),
+        import("@/lib/firebase"),
+      ])
       // 1. Save to DB
       await addDoc(collection(db, "contactUs"), {
         name: formData.name,
@@ -88,7 +91,7 @@ export default function Contact() {
       icon: Phone,
       title: "Call Us",
       info: "+91-7667983607",
-      description: "Mon-Sat from 10am to 8pm IST",
+      description: "Mon–Sat, 9am–7pm IST",
     },
     {
       icon: MapPin,
@@ -171,9 +174,10 @@ export default function Contact() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.5 }}
                 >
-                  <label className="block text-stone-700 font-medium text-sm mb-2">Name</label>
+                  <label htmlFor="home-contact-name" className="block text-stone-700 font-medium text-sm mb-2">Name</label>
                   <input
                     type="text"
+                    id="home-contact-name"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
@@ -188,9 +192,10 @@ export default function Contact() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.6 }}
                 >
-                  <label className="block text-stone-700 font-medium text-sm mb-2">Email</label>
+                  <label htmlFor="home-contact-email" className="block text-stone-700 font-medium text-sm mb-2">Email</label>
                   <input
                     type="email"
+                    id="home-contact-email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -206,9 +211,10 @@ export default function Contact() {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.7 }}
               >
-                <label className="block text-stone-700 font-medium text-sm mb-2">Subject</label>
+                <label htmlFor="home-contact-subject" className="block text-stone-700 font-medium text-sm mb-2">Subject</label>
                 <input
                   type="text"
+                  id="home-contact-subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
@@ -223,8 +229,9 @@ export default function Contact() {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.8 }}
               >
-                <label className="block text-stone-700 font-medium text-sm mb-2">Message</label>
+                <label htmlFor="home-contact-message" className="block text-stone-700 font-medium text-sm mb-2">Message</label>
                 <textarea
+                  id="home-contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -235,6 +242,10 @@ export default function Contact() {
                 />
               </motion.div>
 
+              <p className="text-sm text-stone-700">
+                We use your details to respond to your enquiry. Read our{" "}
+                <Link href="/privacy-policy" className="font-semibold underline">Privacy Policy</Link>.
+              </p>
               <motion.button
                 type="submit"
                 disabled={isSubmitting}

@@ -7,19 +7,19 @@ export const reviews = [
     title: "Amit Kumar",
     position: "CEO, Perfect Metal Works",
     description:
-      "Shrote Technology is the place where you can rely for web and application engineering. Excellent execution, timely deliveries, and great communication.",
+      "Shrote Technologies is the place where you can rely for web and application engineering. Excellent execution, timely deliveries, and great communication.",
   },
   {
     title: "Lavanya",
     position: "Director, Navashakthi Herbal Labs",
     description:
-      "Having worked closely with Shrote Technology on our digital platforms, we recommend them as true engineering leaders in modern web & cloud development.",
+      "Having worked closely with Shrote Technologies on our digital platforms, we recommend them as true engineering leaders in modern web & cloud development.",
   },
   {
     title: "Latha M.",
     position: "Managing Director, AWI",
     description:
-      "It has been a real pleasure working with Shrote Technology. They are one of the most customer-centric software firms we have partnered with.",
+      "It has been a real pleasure working with Shrote Technologies. They are one of the most customer-centric software firms we have partnered with.",
   },
   {
     title: "Suresh R.",
@@ -37,7 +37,7 @@ export const reviews = [
     title: "Krishnakanth",
     position: "CEO, RAAH Technologies, Inc",
     description:
-      "I am very pleased with the work done by Shrote Technology. The team is dedicated, fast, and brings genuine architecture expertise to the table.",
+      "I am very pleased with the work done by Shrote Technologies. The team is dedicated, fast, and brings genuine architecture expertise to the table.",
   },
 ];
 

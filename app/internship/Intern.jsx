@@ -76,7 +76,7 @@ export default function Intern() {
     "We are looking for a Software Development Intern who is passionate about building scalable systems, willing join a dynamic and fast-paced environment and work with cross-functional teams to design, develop and roll out products that deliver the company's vision and strategy.",
   ];
   const jobDescription6 = [
-    "Preferably female candidates who have excellent communication skills and can generate a database of prospective business leads, fix up appointments and work as a backend support for the marketing team.",
+    "Help build prospect lists, schedule appointments and support the marketing team.",
   ];
 
   const jobOpenings = [

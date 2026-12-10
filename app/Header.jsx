@@ -29,8 +29,8 @@ const megaMenus = {
       },
     ],
     featured: {
-      label: "200+ Clients Served",
-      desc: "Across multiple industries pan-India",
+      label: "Explore industries",
+      desc: "Software for your sector",
       href: "/industries",
     },
   },
@@ -66,19 +66,19 @@ const megaMenus = {
       {
         heading: "Core Products",
         items: [
-          { icon: Cpu,            label: "HRMS Software",         href: "/products",                desc: "Complete HR & attendance" },
-          { icon: BarChart3,      label: "ERP Suite",             href: "/products",                desc: "Enterprise resource suite" },
-          { icon: MessageSquare,  label: "AI Chatbot",            href: "/products",                desc: "Smart customer support" },
-          { icon: Landmark,       label: "Payroll Management",    href: "/products",                desc: "Automated salary & tax" },
+          { icon: Cpu,            label: "HRMS Software",         href: "/products/hrms-suite",                desc: "Complete HR & attendance" },
+          { icon: BarChart3,      label: "ERP Suite",             href: "/products/erp-suite",                desc: "Enterprise resource suite" },
+          { icon: MessageSquare,  label: "AI Chatbot",            href: "/products/ai-chatbot",                desc: "Smart customer support" },
+          { icon: Landmark,       label: "Payroll Management",    href: "/products/payroll-software",                desc: "Automated salary & tax" },
         ],
       },
       {
         heading: "Industry SaaS",
         items: [
-          { icon: Warehouse,      label: "Inventory System",      href: "/products",                desc: "Stock & warehouse tool" },
-          { icon: School,         label: "School Management",     href: "/products",                desc: "Students & fee system" },
-          { icon: UtensilsCrossed,label: "Restaurant POS",        href: "/products",                desc: "Billing & KOT management" },
-          { icon: HeartPulse,     label: "Hospital Management",   href: "/products",                desc: "Patient & clinic software" },
+          { icon: Warehouse,      label: "Inventory System",      href: "/products/inventory-management",                desc: "Stock & warehouse tool" },
+          { icon: School,         label: "School Management",     href: "/products/school-management",                desc: "Students & fee system" },
+          { icon: UtensilsCrossed,label: "Restaurant POS",        href: "/products/restaurant-management",                desc: "Billing & KOT management" },
+          { icon: HeartPulse,     label: "Health Monitoring AI",   href: "/products/health-monitoring-ai",                desc: "Health monitoring and alerts" },
         ],
       },
     ],
@@ -102,7 +102,7 @@ const megaMenus = {
     ],
     featured: {
       label: "See Our Work",
-      desc: "Explore portfolio of 200+ successful projects",
+      desc: "See selected projects and what we built",
       href: "/portfolio",
     },
   },
@@ -249,10 +249,10 @@ export default function Header() {
 
   const mobileLinks = [
     { label: "About Shrote", href: "/about" },
-    { label: "Industries", href: "#", children: megaMenus.Industries.columns[0].items },
+    { label: "Industries", href: "/industries", children: megaMenus.Industries.columns[0].items },
     { label: "Services", href: "/services", children: [...megaMenus.Services.columns[0].items, ...megaMenus.Services.columns[1].items] },
-    { label: "Products", href: "/products", children: megaMenus.Products.columns[0].items },
-    { label: "Resources", href: "#", children: megaMenus.Resources.columns[0].items },
+    { label: "Products", href: "/products", children: megaMenus.Products.columns.flatMap(({ items }) => items) },
+    { label: "Resources", href: "/portfolio", children: megaMenus.Resources.columns[0].items },
     { label: "Careers", href: "/join-our-team", children: megaMenus.Careers.columns[0].items },
   ];
 
@@ -352,7 +352,15 @@ export default function Header() {
             </div>
 
             {/* Mobile toggle */}
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2" style={{ color: "#1a2e44" }}>
+            <button
+              type="button"
+              aria-label="Navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen((open) => !open)}
+              className="lg:hidden p-2"
+              style={{ color: "#1a2e44" }}
+            >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
@@ -364,15 +372,14 @@ export default function Header() {
         )}
 
         {/* ══ MOBILE MENU ══ */}
-        {mobileOpen && (
-          <div className="lg:hidden bg-white border-t" style={{ borderColor: "#dde8f2" }}>
+          <nav id="mobile-navigation" aria-label="Mobile" hidden={!mobileOpen} className="lg:hidden bg-white border-t" style={{ borderColor: "#dde8f2" }}>
             <div className="px-4 py-3 max-h-[80vh] overflow-y-auto">
               {mobileLinks.map((link) => (
                 <div key={link.label} className="border-b last:border-0" style={{ borderColor: "#f0f5fa" }}>
                   <div className="flex items-center justify-between">
                     <Link
                       href={link.href}
-                      onClick={() => !link.children && setMobileOpen(false)}
+                      onClick={() => setMobileOpen(false)}
                       className="flex-1 block px-3 py-3 text-[13.5px] font-[500]"
                       style={{ color: "#1a2e44" }}
                     >
@@ -380,6 +387,9 @@ export default function Header() {
                     </Link>
                     {link.children && (
                       <button
+                        type="button"
+                        aria-label={`${link.label} submenu`}
+                        aria-expanded={mobileExpanded === link.label}
                         onClick={() => setMobileExpanded(mobileExpanded === link.label ? null : link.label)}
                         className="p-3"
                         style={{ color: "#00A88F" }}
@@ -417,8 +427,7 @@ export default function Header() {
                 </Link>
               </div>
             </div>
-          </div>
-        )}
+          </nav>
       </header>
     </div>
   );

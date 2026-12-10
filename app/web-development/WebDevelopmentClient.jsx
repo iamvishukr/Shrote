@@ -1,10 +1,7 @@
 "use client";
 import Header from "../Header";
 import WebDevelopmentHero from "./WebDevelopmentHero";
-import ServiceCard from "../application-development/ServiceCard";
-import DigitalMarketingFeatures from "../application-development/DigitalMarketingFeatures";
-import ProcessSection from "../application-development/ProcessSection";
-import FAQSection from "../application-development/FaqSection";
+import ServiceDetails from "../components/ServiceDetails";
 import Collaboration from "../components/Collaboration";
 import Footer from "@/app/components/Footer";
 import AnimatedBackground from "../components/AnimatedBackground";
@@ -16,10 +13,7 @@ function WebDevelopmentPage() {
       <div className="relative z-10">
         <Header />
         <WebDevelopmentHero />
-        <ServiceCard />
-        <DigitalMarketingFeatures />
-        <ProcessSection />
-        <FAQSection />
+        <ServiceDetails service="web" />
         <Collaboration />
         <Footer />
       </div>

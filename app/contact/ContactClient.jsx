@@ -7,14 +7,14 @@ import Collaboration from "../components/Collaboration";
 import Footer from "../components/Footer";
 import AnimatedBackground from "../components/AnimatedBackground";
 
-function ContactUs() {
+function ContactUs({ demoProduct }) {
   return (
     <div className="min-h-screen relative" style={{ background: "#f5f9fd" }}>
       <AnimatedBackground variant="mesh" />
       <div className="relative z-10">
         <Header />
         <ContactHero />
-        <FormSection />
+        <FormSection demoProduct={demoProduct} />
         <MapSection />
         <Footer />
       </div>

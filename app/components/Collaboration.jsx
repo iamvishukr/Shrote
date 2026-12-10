@@ -29,7 +29,7 @@ export default function Component() {
             Let's Build Something Exceptional Together
           </h2>
           <p className="text-blue-200 text-[14.5px] leading-relaxed">
-            Partner with Shrote Technology for enterprise-grade product engineering, cloud scalability, and end-to-end digital acceleration.
+            Partner with Shrote Technologies for enterprise-grade product engineering, cloud scalability, and end-to-end digital acceleration.
           </p>
         </div>
 

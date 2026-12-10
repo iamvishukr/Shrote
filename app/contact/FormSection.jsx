@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { addDoc, collection } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import Link from "next/link";
 import { Phone, Mail, MapPin, Send, CheckCircle2, Sparkles, Clock, ShieldCheck } from "lucide-react";
 
-function FormSection() {
+function FormSection({ demoProduct }) {
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -15,7 +14,7 @@ function FormSection() {
     mobile: "",
     message: "",
     address: "",
-    service: "",
+    service: demoProduct || "",
     city: "",
   });
 
@@ -29,6 +28,10 @@ function FormSection() {
     setResult("Sending your message...");
 
     try {
+      const [{ addDoc, collection }, { db }] = await Promise.all([
+        import("firebase/firestore"),
+        import("@/lib/firebase"),
+      ]);
       // 1. Save to Firebase Firestore
       const response = await addDoc(collection(db, "contactUs"), {
         name: formData.name,
@@ -59,7 +62,7 @@ function FormSection() {
               address: formData.address,
               service: formData.service,
               city: formData.city,
-              subject: "New Contact Form Submission - Shrote Technology",
+              subject: "New Contact Form Submission - Shrote Technologies",
               from_name: "Shrote Website - Contact Page"
             }),
           });
@@ -67,14 +70,14 @@ function FormSection() {
           console.error("Web3Forms submit failed:", err);
         }
 
-        setResult("Message sent successfully! Our team will contact you shortly. ✅");
+        setResult("Your request was received successfully. Our team will contact you using the details you provided.");
         setFormData({
           name: "",
           email: "",
           mobile: "",
           message: "",
           address: "",
-          service: "",
+          service: demoProduct || "",
           city: "",
         });
       }
@@ -134,7 +137,7 @@ function FormSection() {
                 <div>
                   <h4 className="font-bold text-[#0d2a4a] text-[14.5px] mb-1">Direct Line</h4>
                   <p className="text-[13.5px] text-[#5a7a9a] font-medium">+91 76679 83607</p>
-                  <span className="text-[11.5px] text-[#00A88F] font-semibold">Mon–Sat, 9AM–7PM</span>
+                  <span className="text-[11.5px] text-[#00A88F] font-semibold">Mon–Sat, 9am–7pm IST</span>
                 </div>
               </a>
 
@@ -151,7 +154,6 @@ function FormSection() {
                 <div>
                   <h4 className="font-bold text-[#0d2a4a] text-[14.5px] mb-1">Official Email</h4>
                   <p className="text-[13.5px] text-[#5a7a9a] font-medium">info@shrote.com</p>
-                  <span className="text-[11.5px] text-[#00A88F] font-semibold">&lt; 2hr Response Time</span>
                 </div>
               </a>
             </div>
@@ -188,21 +190,25 @@ function FormSection() {
 
         {/* ── Right Column: Consultation Form Card ── */}
         <div
+          id="consultation"
           className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-[#e8f0f7]"
         >
           <div className="mb-6">
-            <h3 className="text-2xl font-bold text-[#0d2a4a]">Send Us A Message</h3>
+            <h3 className="text-2xl font-bold text-[#0d2a4a]">
+              {demoProduct ? `Request a ${demoProduct} demo` : "Send us a message"}
+            </h3>
             <p className="text-[13.5px] text-[#5a7a9a] mt-1">
               Fill in your project requirements below to receive a free consultation & roadmap.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} aria-describedby="contact-privacy" className="space-y-4">
             <div>
-              <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+              <label htmlFor="consultation-name" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
                 Your Full Name *
               </label>
               <input
+                id="consultation-name"
                 type="text"
                 name="name"
                 placeholder="e.g. Rahul Sharma"
@@ -215,32 +221,31 @@ function FormSection() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+                <label htmlFor="consultation-email" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
                   Email Address *
                 </label>
                 <input
+                  id="consultation-email"
                   type="email"
                   name="email"
                   placeholder="name@company.com"
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
                   className="w-full bg-[#f8fafc] border border-[#e2eaf2] rounded-xl px-4 py-3 text-[14px] text-[#0d2a4a] placeholder-[#94a3b8] focus:border-[#00A88F] focus:bg-white focus:outline-none transition-all"
                 />
               </div>
               <div>
-                <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
-                  Phone / WhatsApp *
+                <label htmlFor="consultation-mobile" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+                  Phone / WhatsApp
                 </label>
                 <input
+                  id="consultation-mobile"
                   type="tel"
                   name="mobile"
-                  placeholder="10-digit number"
-                  required
+                  placeholder="e.g. +91 98765 43210"
                   value={formData.mobile}
                   onChange={handleChange}
-                  pattern="[0-9]{10}"
                   className="w-full bg-[#f8fafc] border border-[#e2eaf2] rounded-xl px-4 py-3 text-[14px] text-[#0d2a4a] placeholder-[#94a3b8] focus:border-[#00A88F] focus:bg-white focus:outline-none transition-all"
                 />
               </div>
@@ -248,17 +253,18 @@ function FormSection() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
-                  Service Requirement *
+                <label htmlFor="consultation-service" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+                  Service Requirement
                 </label>
                 <select
+                  id="consultation-service"
                   name="service"
-                  required
                   value={formData.service}
                   onChange={handleChange}
                   className="w-full bg-[#f8fafc] border border-[#e2eaf2] rounded-xl px-4 py-3 text-[14px] text-[#0d2a4a] focus:border-[#00A88F] focus:bg-white focus:outline-none transition-all cursor-pointer"
                 >
                   <option value="">Select Service Area</option>
+                  {demoProduct && <option value={demoProduct}>{demoProduct} demo</option>}
                   <option value="webDevelopment">Web Development (Next.js/React)</option>
                   <option value="applicationDevelopment">Mobile App (iOS/Android/Flutter)</option>
                   <option value="softwareDevelopment">Software & Cloud Architecture</option>
@@ -270,26 +276,27 @@ function FormSection() {
               </div>
 
               <div>
-                <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
-                  City / Location *
+                <label htmlFor="consultation-city" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+                  City / Location
                 </label>
                 <input
+                  id="consultation-city"
                   type="text"
                   name="city"
                   value={formData.city}
                   onChange={handleChange}
                   placeholder="e.g. Bengaluru, Mumbai"
-                  required
                   className="w-full bg-[#f8fafc] border border-[#e2eaf2] rounded-xl px-4 py-3 text-[14px] text-[#0d2a4a] placeholder-[#94a3b8] focus:border-[#00A88F] focus:bg-white focus:outline-none transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+              <label htmlFor="consultation-address" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
                 Company Name / Address
               </label>
               <input
+                id="consultation-address"
                 type="text"
                 name="address"
                 value={formData.address}
@@ -300,10 +307,11 @@ function FormSection() {
             </div>
 
             <div>
-              <label className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
+              <label htmlFor="consultation-message" className="block text-[12.5px] font-bold text-[#0d2a4a] mb-1.5">
                 Project Scope / Message *
               </label>
               <textarea
+                id="consultation-message"
                 name="message"
                 placeholder="Tell us about your project goals, timelines, or features..."
                 rows={3}
@@ -314,6 +322,10 @@ function FormSection() {
               />
             </div>
 
+            <p id="contact-privacy" className="text-sm text-[#405e7a]">
+              We use your details to respond to your enquiry. Read our{" "}
+              <Link href="/privacy-policy" className="font-semibold underline">Privacy Policy</Link>.
+            </p>
             <button
               type="submit"
               disabled={loading}
@@ -329,6 +341,7 @@ function FormSection() {
 
           {result && (
             <div
+              role="status"
               className={`mt-4 p-3.5 rounded-xl text-[13px] font-medium text-center ${
                 result.includes("successfully")
                   ? "bg-[#eef7f5] text-[#00A88F] border border-[#00A88F]/30"

@@ -15,7 +15,18 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   compress: true,
   reactStrictMode: true,
-  turbopack: {},
+
+  redirects: async () => [
+    ["hrms-software", "hrms-suite"],
+    ["erp-software", "erp-suite"],
+    ["inventory-system", "inventory-management"],
+    ["restaurant-pos", "restaurant-management"],
+    ["cab-booking-app", "auto-booking-app"],
+  ].map(([oldSlug, slug]) => ({
+    source: `/products/${oldSlug}`,
+    destination: `/products/${slug}`,
+    permanent: true,
+  })),
 
   headers: async () => [
     {
@@ -28,42 +39,6 @@ const nextConfig = {
     },
   ],
 
-  webpack: (config, { isServer, dev }) => {
-    if (!dev && !isServer) {
-      const { IgnorePlugin } = require('webpack');
-      const TerserPlugin = require('terser-webpack-plugin');
-      const JavaScriptObfuscator = require('webpack-obfuscator');
-
-      config.plugins.push(
-        new JavaScriptObfuscator({
-          rotateStringArray: true,
-          stringArray: true,
-          stringArrayThreshold: 0.75,
-          compact: true,
-          disableConsoleOutput: true,
-          identifierNamesGenerator: 'hexadecimal',
-        })
-      );
-
-      config.plugins.push(
-        new IgnorePlugin({
-          resourceRegExp: /^\.\/locale$/,
-          contextRegExp: /moment$/,
-        })
-      );
-
-      config.optimization.minimizer = [
-        new TerserPlugin({
-          terserOptions: {
-            compress: { drop_console: true },
-            format: { comments: false },
-          },
-          extractComments: false,
-        }),
-      ];
-    }
-    return config;
-  },
 };
 
 module.exports = nextConfig;

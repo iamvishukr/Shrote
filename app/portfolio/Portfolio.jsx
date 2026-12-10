@@ -5,10 +5,12 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 
 const filters = ["All", "Mobile Apps", "Web Development", "E-Commerce", "SEO & Marketing", "Web Design", "Software"];
+const fallbackProjectImage = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop";
 
 const projects = [
   {
     id: 110,
+    caseStudy: true,
     title: "HITM Academic & Student Portal",
     description: "Full-scale institutional web portal & academic ERP for HITM — featuring online student admissions, digital fee collection, course management, syllabus repository & exam results.",
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop",
@@ -20,6 +22,7 @@ const projects = [
   },
   {
     id: 111,
+    caseStudy: true,
     title: "Shrote Enterprise HRMS Suite",
     description: "Cloud-native HR Management Software handling end-to-end employee lifecycle, payroll processing (PF/ESI/TDS), digital onboarding, performance appraisals & self-service employee portal.",
     image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop",
@@ -143,6 +146,7 @@ const projects = [
   },
   {
     id: 1,
+    caseStudy: true,
     title: "NES Electrical Supplies",
     description: "Full e-commerce platform for industrial electrical supply needs — product catalog, cart, checkout & admin panel.",
     image: "https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=800&auto=format&fit=crop",
@@ -153,6 +157,7 @@ const projects = [
   },
   {
     id: 2,
+    caseStudy: true,
     title: "Luxify Digital Agency",
     description: "A premium global digital marketing agency website that builds captivating brand experiences.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
@@ -271,13 +276,20 @@ function ProjectCard({ project }) {
     >
       <div>
         {/* Image */}
-        <div className="relative overflow-hidden" style={{ height: "230px" }}>
+        <div className="relative overflow-hidden bg-[#edf3f8]" style={{ height: "230px" }}>
           <img
             src={project.image}
-            alt={project.title}
+            alt=""
+            loading="lazy"
             className="w-full h-full object-cover transition-transform duration-500"
             style={{ transform: hovered ? "scale(1.05)" : "scale(1)" }}
-            onError={e => { e.target.src = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop"; }}
+            onError={({ currentTarget: image }) => {
+              if (image.src === fallbackProjectImage) {
+                image.style.visibility = "hidden";
+              } else {
+                image.src = fallbackProjectImage;
+              }
+            }}
           />
 
           {/* New Badge */}
@@ -333,9 +345,15 @@ function ProjectCard({ project }) {
           >
             {project.category}
           </span>
-          <span className="text-[12px] font-medium text-[#7a9ab5]">
-            Enterprise Case Study
-          </span>
+          {project.caseStudy && (
+            <Link
+              href={`/portfolio/view-portfolio#project-${project.id}`}
+              aria-label={`Read case study for ${project.title}`}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#006957] hover:underline"
+            >
+              Read case study <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -368,7 +386,7 @@ export default function PortfolioGrid() {
             Featured Projects
           </h2>
           <p className="text-[15px] max-w-2xl mx-auto" style={{ color: "#6a8aaa" }}>
-            Explore our portfolio of 200+ successful projects — web apps, e-commerce platforms, mobile apps and enterprise software.
+            Explore selected web apps, online stores, mobile apps and enterprise software.
           </p>
         </div>
 

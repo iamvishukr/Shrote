@@ -1,22 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Brain, Cloud, Database, Globe, Shield, Smartphone } from "lucide-react";
 
 const industryTags = [
   { label: "Web Development", href: "/web-development" },
   { label: "Mobile Apps", href: "/application-development" },
-  { label: "AI & Chatbot", href: "/software-development" },
+  { label: "AI & Chatbot", href: "/products/ai-chatbot" },
   { label: "E-Commerce", href: "/ecommerce-solution" },
   { label: "Digital Marketing", href: "/seo-sem" },
-];
-
-const stats = [
-  { value: "200+", label: "Enterprise Clients" },
-  { value: "16+", label: "Software Products" },
-  { value: "2+", label: "Years Experience" },
-  { value: "99.9%", label: "Client Satisfaction" },
 ];
 
 export default function Hero() {
@@ -25,7 +15,6 @@ export default function Hero() {
       className="relative w-full overflow-hidden"
       style={{
         background: "linear-gradient(135deg, #0d2a4a 0%, #0d325a 40%, #113d6e 70%, #0e4a7e 100%)",
-        minHeight: "88vh",
       }}
     >
       {/* Animated background curves */}
@@ -56,29 +45,23 @@ export default function Hero() {
         style={{ background: "radial-gradient(circle, rgba(0,120,200,0.1) 0%, transparent 70%)" }} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center" style={{ paddingTop: "80px", paddingBottom: "100px" }}>
+        <div className="grid items-center gap-12 pb-16 pt-10 lg:grid-cols-2 lg:pb-24 lg:pt-20">
 
           {/* Left Content */}
           <div>
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+            <div
               className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#00A88F]/40 bg-[#00A88F]/10 text-[#00d4b4] text-sm font-medium"
             >
               <span className="w-2 h-2 rounded-full bg-[#00A88F] animate-pulse"></span>
-              Trusted by 200+ Businesses Across India
-            </motion.div>
+              Software development in Bengaluru
+            </div>
 
             {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+            <h1
               className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6"
             >
-              Transforming{" "}
+              Business{" "}
               <span
                 style={{
                   background: "linear-gradient(90deg, #00A88F, #00d4b4)",
@@ -87,28 +70,35 @@ export default function Hero() {
                   backgroundClip: "text",
                 }}
               >
-                Businesses
+                software
               </span>{" "}
-              with Smart Technology
-            </motion.h1>
+              and custom development
+            </h1>
 
             {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-blue-200 text-lg leading-relaxed mb-8 max-w-xl"
+            <p
+              className="text-blue-200 text-base sm:text-lg leading-relaxed mb-6 max-w-xl"
               style={{ opacity: 0.85 }}
             >
-              Shrote Technology delivers 16+ enterprise-grade software products & custom solutions — HRMS, ERP, AI Chatbots, E-Commerce & more. Powering India's digital future.
-            </motion.p>
+              Shrote Technologies builds HRMS, ERP and AI products, plus custom web and mobile software.
+            </p>
 
-            {/* Industry Tags / CTA Pills */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="flex flex-wrap gap-3 mb-10"
+            <div className="mb-7 flex flex-wrap gap-3">
+              <Link
+                href="/contact#consultation"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#007f6c] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#006957]"
+              >
+                Book Free Consultation <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Explore Our Services
+              </Link>
+            </div>
+            <div
+              className="flex flex-wrap gap-3"
             >
               {industryTags.map((tag) => (
                 <Link
@@ -125,37 +115,11 @@ export default function Hero() {
                   </span>
                 </Link>
               ))}
-            </motion.div>
-
-            {/* Action Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              className="flex flex-col sm:flex-row gap-4"
-            >
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white font-semibold text-sm transition-all duration-200 hover:opacity-90 hover:shadow-lg"
-                style={{ background: "#00A88F" }}
-              >
-                Explore Our Services
-                <ArrowRight size={16} />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white font-semibold text-sm border border-white/30 hover:border-white/60 hover:bg-white/10 transition-all duration-200"
-              >
-                Book Free Consultation
-              </Link>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right — Circular Image like Tudip */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+          <div
             className="hidden lg:flex justify-center items-center"
           >
             <div
@@ -200,41 +164,9 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Stats Row — "Trusted by Leading Global Enterprises" style */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="relative z-10 pb-16"
-        >
-          <p className="text-center text-white font-bold text-xl md:text-2xl mb-8 opacity-90">
-            Trusted by Leading Enterprises Across India
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {stats.map((stat, i) => (
-              <div
-                key={i}
-                className="text-center py-6 px-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm"
-              >
-                <div
-                  className="text-3xl md:text-4xl font-extrabold mb-1"
-                  style={{
-                    background: "linear-gradient(90deg, #00A88F, #00d4b4)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  {stat.value}
-                </div>
-                <div className="text-blue-200 text-sm font-medium">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
