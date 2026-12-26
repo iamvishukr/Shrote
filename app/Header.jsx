@@ -48,6 +48,7 @@ const megaMenus = {
       {
         heading: "Specialized",
         items: [
+          { icon: SearchCheck,    label: "Software Testing & QA", href: "/software-testing",        desc: "Automation, API & security testing" },
           { icon: SearchCheck,    label: "SEO & SEM Services",    href: "/seo-sem",                 desc: "Google rank & traffic" },
           { icon: MessageSquare,  label: "Bulk SMS Services",     href: "/bulk-sms",                desc: "High delivery SMS gateway" },
           { icon: Layout,         label: "Web Design",            href: "/web-design",              desc: "UI/UX & responsive design" },
