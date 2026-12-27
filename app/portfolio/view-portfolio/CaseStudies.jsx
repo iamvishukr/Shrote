@@ -26,6 +26,16 @@ export default function CaseStudies() {
       linkLabel: "Explore the HRMS suite",
     },
     {
+      id: 130,
+      title: "GoogleCloudPlatform Testgrid: YAML v3 Migration",
+      challenge: "Update Testgrid's configuration merger to a maintained YAML implementation without losing strict field validation or Bazel build support.",
+      delivery: "An open-source contribution that migrates the config merger to YAML v3, preserves unknown-field checks with KnownFields, and updates Go module and Bazel metadata. Pull request is currently under review.",
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+      category: "Open Source Contribution",
+      url: "https://github.com/GoogleCloudPlatform/testgrid/pull/1369",
+      linkLabel: "View the Testgrid pull request",
+    },
+    {
       id: 1,
       title: "NES Electrical Supplies: High-Velocity E-Commerce Engine",
       challenge: "Make industrial electrical products easier to browse and order online.",

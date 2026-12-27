@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 
-const filters = ["All", "Mobile Apps", "Web Development", "E-Commerce", "SEO & Marketing", "Web Design", "Software"];
+const filters = ["All", "Mobile Apps", "Web Development", "E-Commerce", "SEO & Marketing", "Web Design", "Software", "Open Source"];
 const fallbackProjectImage = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop";
 
 const projects = [
@@ -29,6 +29,18 @@ const projects = [
     category: "Software",
     tags: ["HRMS", "Automated Payroll", "Compliance", "Cloud SaaS"],
     url: "https://www.shrote.com/products",
+    year: "2026",
+    isNew: true,
+  },
+  {
+    id: 130,
+    caseStudy: true,
+    title: "GoogleCloudPlatform Testgrid: YAML v3 Migration",
+    description: "Open-source contribution migrating Testgrid's config merger to the maintained YAML v3 implementation, preserving strict field validation and updating Go and Bazel dependency metadata.",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop",
+    category: "Open Source",
+    tags: ["Go", "Bazel", "YAML v3", "Testing Infrastructure"],
+    url: "https://github.com/GoogleCloudPlatform/testgrid/pull/1369",
     year: "2026",
     isNew: true,
   },

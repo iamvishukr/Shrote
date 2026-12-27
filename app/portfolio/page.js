@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Case Studies & Client Portfolio | Shrote Technologies",
-  description: "Explore selected software, web and mobile projects from Shrote Technologies across industries including e-commerce and education.",
-  keywords: "software portfolio, web development case studies, mobile app portfolio Bangalore, Shrote Technologies client projects, UI UX portfolio India",
+  description: "Explore selected client projects and open-source contributions from Shrote Technologies across web, mobile, enterprise software and developer infrastructure.",
+  keywords: "software portfolio, open source contributions, web development case studies, mobile app portfolio Bangalore, Shrote Technologies projects, UI UX portfolio India",
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
     canonical: "https://www.shrote.com/portfolio",
