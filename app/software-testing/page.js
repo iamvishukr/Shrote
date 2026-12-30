@@ -71,6 +71,10 @@ export default function SoftwareTestingPage() {
 
         <section id="services" className={styles.section}>
           <div className={styles.container}><div className={styles.sectionHead}><div><p className={styles.kicker}>WHAT WE TEST</p><h2>Quality from every angle.</h2></div><p>Every product has different risks. We shape the testing approach around your users, architecture and release goals.</p></div>
+            <div className={styles.qualityIntro}>
+              <div><p className={styles.kicker}>SOFTWARE TESTING AND QUALITY ENGINEERING</p><h2>Engineering quality.<br /><em>Delivering confidence.</em></h2><p>End-to-end testing services for secure, scalable, reliable and high-performing software.</p><div className={styles.qualityTags}><span>Manual Testing</span><span>Automation Testing</span><span>API Testing</span><span>Performance Testing</span><span>Security Testing</span><span>Black · White · Grey Box</span></div></div>
+              <div className={styles.qualityFlow} aria-label="Quality flow from user to application to release"><span>User</span><i /><span>Application</span><i /><span>Release</span></div>
+            </div>
             <div className={styles.serviceGrid}>{services.map(({ icon: Icon, number, title, text, points }) => <article key={title} className={styles.serviceCard}><div className={styles.cardTop}><div className={styles.icon}><Icon size={23} /></div><span>{number}</span></div><h3>{title}</h3><p>{text}</p><ul>{points.map(point => <li key={point}><CheckCircle2 size={15} />{point}</li>)}</ul></article>)}</div>
           </div>
         </section>
